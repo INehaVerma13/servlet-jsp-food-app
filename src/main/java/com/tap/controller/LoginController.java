@@ -5,7 +5,7 @@ import java.io.IOException;
 import com.tap.dao.UserDao;
 import com.tap.daoImpl.UserDaoImpl;
 import com.tap.model.User;
-import com.tap.utility.PasswordUtil; // 1. Added import
+import com.tap.utility.PasswordUtil;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -44,12 +44,42 @@ public class LoginController extends HttpServlet {
         UserDao userDao = new UserDaoImpl();
         User user = userDao.getUserByEmail(email);
 
-        // 2. Verified plain password against hashed password from database
         if (user != null && PasswordUtil.checkPassword(password, user.getPassword())) {
             HttpSession session = req.getSession();
             session.setAttribute("user", user);
-            resp.sendRedirect("restaurant");
-        } else {
+
+            // Fetch and normalize role
+            String role = user.getRole();
+            if (role != null) {
+                role = role.trim().toUpperCase();
+            } else {
+                role = "CUSTOMER";
+            }
+
+            // Route dynamically based on user role
+            switch (role) {
+                case "SUPER_ADMIN":
+                    resp.sendRedirect("admin/dashboard");
+                    break;
+
+                case "RESTAURANT_ADMIN":
+                    // Redirects restaurant vendor/owner
+                    resp.sendRedirect("vendorDashboard");
+                    break;
+
+                case "DELIVERY_AGENT":
+                    // Redirects delivery driver/agent
+                    resp.sendRedirect("deliveryDashboard");
+                    break;
+
+                case "CUSTOMER":
+                default:
+                    // Regular customer viewing restaurant list
+                    resp.sendRedirect("restaurant");
+                    break;
+            }
+
+		} else {
             req.setAttribute("error", "Invalid email or password!");
             req.getRequestDispatcher("login.jsp").forward(req, resp);
         }

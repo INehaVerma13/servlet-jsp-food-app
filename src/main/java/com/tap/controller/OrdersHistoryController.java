@@ -1,11 +1,19 @@
 package com.tap.controller;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.tap.dao.OrderDao;
+import com.tap.dao.OrderItemDao;
+import com.tap.dao.RestaurantDao;
 import com.tap.daoImpl.OrderDaoImpl;
+import com.tap.daoImpl.OrderItemImpl;
+import com.tap.daoImpl.RestaurantDaoImpl;
+import com.tap.model.OrderItem;
 import com.tap.model.Orders;
+import com.tap.model.Restaurant;
 import com.tap.model.User;
 
 import jakarta.servlet.ServletException;
@@ -19,10 +27,14 @@ import jakarta.servlet.http.HttpSession;
 public class OrdersHistoryController extends HttpServlet {
 
     private OrderDao orderDao;
+    private OrderItemDao orderItemDao;
+    private RestaurantDao restaurantDao;
 
     @Override
     public void init() throws ServletException {
         orderDao = new OrderDaoImpl();
+        orderItemDao = new OrderItemImpl();
+        restaurantDao = new RestaurantDaoImpl();
     }
 
     @Override
@@ -41,7 +53,30 @@ public class OrdersHistoryController extends HttpServlet {
         List<Orders> orderList = orderDao.getAllOrdersByUser(user.getUserId());
         req.setAttribute("orderList", orderList);
 
-        // 3. Forward to orders.jsp
+        // 3. Fetch ordered items and restaurant for each order
+        Map<Integer, List<OrderItem>> orderItemsMap = new HashMap<>();
+        Map<Integer, Restaurant> restaurantMap = new HashMap<>();
+
+        if (orderList != null) {
+            for (Orders ord : orderList) {
+                List<OrderItem> items = orderItemDao.getOrderItemByOrders(ord.getOrderId());
+                orderItemsMap.put(ord.getOrderId(), items);
+
+                if (!restaurantMap.containsKey(ord.getRestaurantId())) {
+                    try {
+                        Restaurant rest = restaurantDao.getRestaurant(ord.getRestaurantId());
+                        restaurantMap.put(ord.getRestaurantId(), rest);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }
+        
+        req.setAttribute("orderItemsMap", orderItemsMap);
+        req.setAttribute("restaurantMap", restaurantMap);
+
+        // 4. Forward to orders.jsp
         req.getRequestDispatcher("orders.jsp").forward(req, resp);
     }
 }

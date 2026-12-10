@@ -36,6 +36,8 @@
     max-width: 620px;
     margin: 0 auto;
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .search-wrapper input {
@@ -56,13 +58,17 @@
     box-shadow: 0 0 0 4px rgba(255, 96, 38, 0.12);
 }
 
-.search-wrapper i {
+/* Targets both <i> and FontAwesome's generated <svg> to keep it centered inside the search bar */
+.search-wrapper i,
+.search-wrapper svg {
     position: absolute;
     left: 1.35rem;
     top: 50%;
     transform: translateY(-50%);
     color: #94a3b8;
     font-size: 1.15rem;
+    pointer-events: none;
+    z-index: 2;
 }
 
 /* Categories Carousel */
@@ -277,7 +283,8 @@
     align-items: center;
     gap: 0.35rem;
 }
-.time-info i { color: var(--primary); }
+.time-info i,
+.time-info svg { color: var(--primary); }
 
 .view-action {
     color: var(--primary);

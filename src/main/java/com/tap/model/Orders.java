@@ -10,6 +10,7 @@ public class Orders {
 	private double totalAmount; 
 	private String status; 
 	private String paymentMode;
+	private int deliveryAgentId;
 	
 	public Orders() {
 		
@@ -105,6 +106,16 @@ public class Orders {
 	{
 		return paymentMode;
 	}
+	
+	public int getDeliveryAgentId() {
+	    return deliveryAgentId;
+	}
+
+	public void setDeliveryAgentId(int deliveryAgentId) {
+	    this.deliveryAgentId = deliveryAgentId;
+	}
+	
+	
 	@Override
 	public String toString() {
 		return "Orders [orderId=" + orderId + ", userId=" + userId + ", restaurantId=" + restaurantId + ", orderDate="

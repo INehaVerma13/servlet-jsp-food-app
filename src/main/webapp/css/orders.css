@@ -1,4 +1,7 @@
-/* ================= Orders Page Layout ================= */
+/* =========================================
+   Orders Page Master Stylesheet - FoodWalla
+   ========================================= */
+
 .orders-container {
     position: relative;
     z-index: 10;
@@ -13,26 +16,26 @@
     justify-content: space-between;
     align-items: flex-end;
     margin-bottom: 2rem;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle, #e2e8f0);
     padding-bottom: 1.2rem;
 }
 
 .orders-title {
     font-size: 2rem;
     font-weight: 800;
-    color: var(--dark);
+    color: var(--dark, #0f172a);
     letter-spacing: -0.5px;
     margin-bottom: 0.3rem;
 }
 
 .orders-subtitle {
     font-size: 0.95rem;
-    color: var(--slate);
+    color: var(--slate, #64748b);
 }
 
 .orders-count-badge {
     background: #fff7ed;
-    color: var(--primary);
+    color: var(--primary, #ea580c);
     border: 1px solid #fed7aa;
     padding: 0.4rem 1rem;
     border-radius: 9999px;
@@ -42,10 +45,10 @@
 
 /* Empty State Card */
 .empty-orders-card {
-    background: var(--card-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    background: var(--card-surface, #ffffff);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-card, 0 4px 6px -1px rgba(0, 0, 0, 0.05));
     text-align: center;
     padding: 4rem 2rem;
     max-width: 520px;
@@ -56,7 +59,7 @@
     width: 80px;
     height: 80px;
     background: #fff7ed;
-    color: var(--primary);
+    color: var(--primary, #ea580c);
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
@@ -68,19 +71,19 @@
 .empty-orders-card h2 {
     font-size: 1.5rem;
     font-weight: 800;
-    color: var(--dark);
+    color: var(--dark, #0f172a);
     margin-bottom: 0.5rem;
 }
 
 .empty-orders-card p {
     font-size: 0.95rem;
-    color: var(--slate);
+    color: var(--slate, #64748b);
     line-height: 1.6;
     margin-bottom: 2rem;
 }
 
 .btn-browse-food {
-    background: var(--primary-gradient);
+    background: var(--primary-gradient, linear-gradient(135deg, #ff5200 0%, #ea580c 100%));
     color: #ffffff;
     text-decoration: none;
     font-weight: 700;
@@ -106,23 +109,23 @@
 }
 
 .order-card {
-    background: var(--card-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
+    background: var(--card-surface, #ffffff);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+    border-radius: var(--radius-md, 14px);
+    box-shadow: var(--shadow-card, 0 4px 6px -1px rgba(0, 0, 0, 0.05));
     padding: 1.5rem;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .order-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-hover, 0 10px 15px -3px rgba(0, 0, 0, 0.08));
 }
 
 .order-card-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     border-bottom: 1px solid #f1f5f9;
     padding-bottom: 1rem;
     margin-bottom: 1.2rem;
@@ -131,19 +134,25 @@
 .order-ref {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.25rem;
+}
+
+.order-restaurant-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
 }
 
 .order-id-label {
-    font-size: 1.1rem;
+    font-size: 0.88rem;
     font-weight: 800;
-    color: var(--dark);
-    letter-spacing: -0.3px;
+    color: var(--dark, #0f172a);
 }
 
 .order-timestamp {
     font-size: 0.85rem;
-    color: var(--slate);
+    color: var(--slate, #64748b);
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -154,16 +163,35 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 0.35rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 0.4rem 0.95rem;
     border-radius: 9999px;
+    letter-spacing: 0.2px;
 }
 
 .status-placed {
     background: #fff7ed;
     color: #c2410c;
     border: 1px solid #fed7aa;
+}
+
+.status-preparing {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.status-ready {
+    background: #fefce8;
+    color: #ca8a04;
+    border: 1px solid #fef08a;
+}
+
+.status-out {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
 }
 
 .status-delivered {
@@ -178,60 +206,290 @@
     border: 1px solid #fecaca;
 }
 
-/* Body Info */
-.order-card-body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+/* Order Live Tracker Progress Bar */
+.order-tracker-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    margin: 1.5rem 0.5rem 1.2rem !important;
+    padding: 0 1rem !important;
+}
+
+.order-tracker-bar::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 15px !important;
+    left: 28px !important;
+    right: 28px !important;
+    height: 3px !important;
+    background: #e2e8f0 !important;
+    z-index: 1 !important;
+}
+
+.step-node {
+    position: relative !important;
+    z-index: 2 !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    background: transparent !important;
+}
+
+.step-circle {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 2px solid #cbd5e1 !important;
+    color: #94a3b8 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px !important;
+    transition: all 0.3s ease !important;
+}
+
+.step-label {
+    font-size: 11px !important;
+    color: #64748b !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+}
+
+.step-node.completed .step-circle {
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+    color: #ffffff !important;
+}
+
+.step-node.completed .step-label {
+    color: #10b981 !important;
+    font-weight: 600 !important;
+}
+
+.step-node.active .step-circle {
+    background: #ff5200 !important;
+    border-color: #ff5200 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(255, 82, 0, 0.2) !important;
+}
+
+.step-node.active .step-label {
+    color: #ff5200 !important;
+    font-weight: 700 !important;
+}
+
+/* Ordered Items Breakdown */
+.order-items-box {
+    margin: 1rem 0;
+    padding: 0.9rem 1.1rem;
     background: #f8fafc;
-    padding: 1rem 1.2rem;
-    border-radius: 12px;
-    margin-bottom: 1.2rem;
+    border-radius: 10px;
+    border: 1px dashed #cbd5e1;
 }
 
-.order-info-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.info-label {
-    font-size: 0.78rem;
+.order-items-title {
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--slate);
+    color: var(--slate, #64748b);
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    margin-bottom: 0.6rem;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
 }
 
-.info-value {
-    font-size: 0.98rem;
+.order-items-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    color: var(--dark, #1e293b);
+}
+
+.order-item-name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.item-qty-badge {
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--dark);
+    padding: 2px 7px;
+    border-radius: 6px;
 }
 
-.highlight-amount {
-    color: var(--primary);
-    font-size: 1.1rem;
+.order-item-price {
+    font-weight: 600;
+    color: #475569;
 }
 
-/* Card Actions */
+/* Vertical Bill Summary */
+.order-bill-summary {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin: 1.2rem 0;
+    border: 1px solid #e2e8f0;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.bill-row:last-child {
+    margin-bottom: 0;
+}
+
+.bill-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 0.75rem 0;
+}
+
+.bill-row.total-row {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.total-amount-highlight {
+    color: #ff5200;
+    font-size: 1.15rem;
+}
+
+.payment-tag {
+    font-size: 0.78rem;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+/* Card Actions Row */
 .order-card-footer {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
+/* Track Live Button */
+.btn-track-live {
+    background: #fc8019;
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 0.55rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(252, 128, 25, 0.28);
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-track-live:hover {
+    background: #e66f0d;
+    transform: translateY(-1px);
+}
+
+.pulse-indicator {
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulseGlow 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* View Invoice Button */
+.btn-invoice {
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-invoice:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+/* Cancel Button */
+.btn-cancel-order {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1.5px solid #fecaca;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 0.55rem 1.15rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel-order:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+}
+
+/* Reorder Button */
 .btn-reorder {
     background: #ffffff;
-    color: var(--dark);
-    border: 1.5px solid #e2e8f0;
+    color: var(--dark, #0f172a);
+    border: 1.5px solid #cbd5e1;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    padding: 0.55rem 1.2rem;
-    border-radius: 10px;
+    padding: 0.55rem 1.15rem;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -239,9 +497,37 @@
 }
 
 .btn-reorder:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color: var(--primary, #ea580c);
+    color: var(--primary, #ea580c);
     background: #fff7ed;
+}
+
+/* Modal Popup for Invoice */
+.invoice-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+.invoice-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+@media print {
+    body * { visibility: hidden; }
+    .invoice-box, .invoice-box * { visibility: visible; }
+    .invoice-box { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: none; }
+    .no-print { display: none !important; }
 }
 
 @media (max-width: 600px) {
@@ -255,7 +541,12 @@
         align-items: flex-start;
         gap: 0.75rem;
     }
-    .order-card-body {
-        grid-template-columns: 1fr;
+    .order-tracker-bar::before {
+        left: 20px !important;
+        right: 20px !important;
+    }
+    .order-card-footer {
+        flex-wrap: wrap;
+        justify-content: flex-start;
     }
 }

@@ -1,0 +1,343 @@
+
+:root {
+    --admin-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --navy: #0f172a;
+    --slate: #64748b;
+    --orange: #ff5200;
+    --border: #e2e8f0;
+}
+
+
+
+
+/* Align Admin Brand with Customer Navbar Brand */
+.admin-topbar .nav-brand {
+    font-size: 1.55rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.admin-topbar .brand-icon {
+    font-size: 1.35rem;
+    color: var(--primary, #ff6026);
+}
+
+.admin-topbar .brand-accent {
+    color: var(--primary, #ff6026);
+}
+
+
+
+
+
+body.admin-body {
+    background-color: var(--admin-bg);
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--navy);
+}
+
+.admin-topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 0.9rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-badge {
+    background: #ff5200;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.admin-logout-btn {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.admin-logout-btn:hover {
+    color: #ef4444;
+}
+
+.admin-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.admin-intro h1 {
+    font-size: 1.8rem;
+    margin: 0 0 0.3rem 0;
+    font-weight: 800;
+}
+
+.admin-intro p {
+    color: var(--slate);
+    margin: 0 0 1.8rem 0;
+}
+
+/* Metric Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.stat-icon-wrapper {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.revenue-icon { background: #ecfdf5; color: #10b981; }
+.orders-icon { background: #fff7ed; color: #f97316; }
+.restaurants-icon { background: #eff6ff; color: #3b82f6; }
+.users-icon { background: #f5f3ff; color: #8b5cf6; }
+
+.stat-title {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 0.2rem;
+}
+
+/* Tables Section */
+.dashboard-tables-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-tables-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-table-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.table-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.table-card-head h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.feed-tag {
+    font-size: 0.75rem;
+    background: #e2e8f0;
+    color: #475569;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.admin-data-table th {
+    text-align: left;
+    padding: 0.75rem 0.6rem;
+    color: var(--slate);
+    border-bottom: 2px solid var(--border);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+
+.admin-data-table td {
+    padding: 0.8rem 0.6rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pay-chip {
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.rating-chip {
+    background: #fef3c7;
+    color: #b45309;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.time-col {
+    color: var(--slate);
+    font-size: 0.8rem;
+}
+
+.status-pill {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-block;
+}
+
+.badge-placed { background: #fef3c7; color: #b45309; }
+.badge-preparing { background: #ffedd5; color: #c2410c; }
+.badge-transit { background: #e0f2fe; color: #0369a1; }
+.badge-delivered { background: #dcfce7; color: #15803d; }
+.badge-cancelled { background: #fee2e2; color: #b91c1c; }
+
+.table-empty-notice {
+    text-align: center;
+    color: var(--slate);
+    padding: 2rem !important;
+}
+
+
+
+
+
+.btn-toggle-deactivate {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-toggle-deactivate:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.btn-toggle-activate {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-toggle-activate:hover {
+    background: #059669;
+    color: #ffffff;
+}
+
+
+
+
+
+
+
+
+/* Circular Admin Avatar matching restaurant profile */
+.admin-nav-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.admin-nav-avatar:hover {
+    background: #ff5200;
+    color: #ffffff;
+    border-color: #ff5200;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 82, 0, 0.35);
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}

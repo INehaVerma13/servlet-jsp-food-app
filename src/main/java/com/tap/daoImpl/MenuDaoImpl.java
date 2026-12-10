@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,135 +12,151 @@ import com.tap.dao.MenuDao;
 import com.tap.model.Menu;
 import com.tap.utility.DBConnection;
 
-public class MenuDaoImpl implements MenuDao{
-	
-	private static final String INSERT_MENU="insert into menu(restaurantId,itemName,description,price,isAvailable,imagePath,isVeg)"+
-	"values(?,?,?,?,?,?,?)";
-	private static final String GET_MENU="select *from menu where menuId=?";
-			
-    private static final String UPDATE_MENU="update menu set restaurantId=?,itemName=?,description=?,price=?,isAvailable=?,imagePath=?,isVeg = ? where menuId=?";
-					
-    private static final String DELETE_MENU="delete from menu where menuId=?";
-							
-    private static final String GET_MENUS_BY_RESTAURANT="select* from menu where restaurantId=?";
-	
-    
-	   
+public class MenuDaoImpl implements MenuDao {
+
+    private static final String INSERT_MENU = 
+        "INSERT INTO `menu` (`restaurantId`, `itemName`, `description`, `price`, `isAvailable`, `imagePath`, `isVeg`) VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+    private static final String GET_MENU = 
+        "SELECT * FROM `menu` WHERE `menuId` = ?";
+
+    private static final String UPDATE_MENU = 
+        "UPDATE `menu` SET `itemName` = ?, `description` = ?, `price` = ?, `isAvailable` = ?, `imagePath` = ?, `isVeg` = ? WHERE `menuId` = ?";
+
+    private static final String DELETE_MENU = 
+        "DELETE FROM `menu` WHERE `menuId` = ?";
+
+    private static final String GET_ALL_BY_RESTAURANT = 
+        "SELECT * FROM `menu` WHERE `restaurantId` = ? ORDER BY `menuId` DESC";
+
+    private static final String UPDATE_AVAILABILITY = 
+        "UPDATE `menu` SET `isAvailable` = ? WHERE `menuId` = ?";
+
     @Override
-	    public int addMenu(Menu menu) {
-	        int status = 0;
-	        try (Connection connection = DBConnection.getConnection();
-	             PreparedStatement preparedStatement = connection.prepareStatement(INSERT_MENU)) {
+    public int addMenu(Menu menu) {
+        int generatedId = 0;
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(INSERT_MENU, Statement.RETURN_GENERATED_KEYS)) {
 
-	            preparedStatement.setInt(1, menu.getRestaurantId());
-	            preparedStatement.setString(2, menu.getItemName());
-	            preparedStatement.setString(3, menu.getDescription());
-	            preparedStatement.setDouble(4, menu.getPrice());
-	            preparedStatement.setBoolean(5, menu.isAvailable());
-	            preparedStatement.setString(6, menu.getImagePath());
-	            preparedStatement.setBoolean(7, menu.isVeg());
+            ps.setInt(1, menu.getRestaurantId());
+            ps.setString(2, menu.getItemName());
+            ps.setString(3, menu.getDescription());
+            ps.setDouble(4, menu.getPrice());
+            ps.setBoolean(5, menu.isAvailable());
+            ps.setString(6, menu.getImagePath());
+            ps.setBoolean(7, menu.isVeg());
 
-	            status = preparedStatement.executeUpdate();
+            int rows = ps.executeUpdate();
+            if (rows > 0) {
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        generatedId = rs.getInt(1);
+                        menu.setMenuId(generatedId);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return generatedId;
+    }
 
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	        }
-	        return status;
-	    }
+    @Override
+    public Menu getMenu(int menuId) {
+        Menu menu = null;
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(GET_MENU)) {
 
-	    @Override
-	    public Menu getMenu(int menuId) {
-	        Menu menu = null;
-	        try (Connection connection = DBConnection.getConnection();
-	             PreparedStatement preparedStatement = connection.prepareStatement(GET_MENU)) {
+            ps.setInt(1, menuId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    menu = extractMenuFromResultSet(rs);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return menu;
+    }
 
-	            preparedStatement.setInt(1, menuId);
-	            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-	                if (resultSet.next()) {
-	                    menu = extractMenuFromResultSet(resultSet);
-	                }
-	            }
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	        }
-	        return menu;
-	    }
+    @Override
+    public int updateMenu(Menu menu) {
+        int rows = 0;
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(UPDATE_MENU)) {
 
-	    @Override
-	    public int updateMenu(Menu menu) {
-	        int status = 0;
-	        try (Connection connection = DBConnection.getConnection();
-	             PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_MENU)) {
+            ps.setString(1, menu.getItemName());
+            ps.setString(2, menu.getDescription());
+            ps.setDouble(3, menu.getPrice());
+            ps.setBoolean(4, menu.isAvailable());
+            ps.setString(5, menu.getImagePath());
+            ps.setBoolean(6, menu.isVeg());
+            ps.setInt(7, menu.getMenuId());
 
-	            preparedStatement.setInt(1, menu.getRestaurantId());
-	            preparedStatement.setString(2, menu.getItemName());
-	            preparedStatement.setString(3, menu.getDescription());
-	            preparedStatement.setDouble(4, menu.getPrice());
-	            preparedStatement.setBoolean(5, menu.isAvailable());
-	            preparedStatement.setString(6, menu.getImagePath());
-	            preparedStatement.setBoolean(7, menu.isVeg());
-	            preparedStatement.setInt(8, menu.getMenuId());
+            rows = ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return rows;
+    }
 
-	            status = preparedStatement.executeUpdate();
+    @Override
+    public int deleteMenu(int menuId) {
+        int rows = 0;
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(DELETE_MENU)) {
 
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	        }
-	        return status;
-	    }
+            ps.setInt(1, menuId);
+            rows = ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return rows;
+    }
 
-	    @Override
-	    public int deleteMenu(int menuId) {
-	        int status = 0;
-	        try (Connection connection = DBConnection.getConnection();
-	             PreparedStatement preparedStatement = connection.prepareStatement(DELETE_MENU)) {
+    @Override
+    public List<Menu> getAllMenusByRestaurant(int restaurantId) {
+        List<Menu> list = new ArrayList<>();
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(GET_ALL_BY_RESTAURANT)) {
 
-	            preparedStatement.setInt(1, menuId);
-	            status = preparedStatement.executeUpdate();
+            ps.setInt(1, restaurantId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(extractMenuFromResultSet(rs));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
 
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	        }
-	        return status;
-	    }
+    @Override
+    public int updateItemAvailability(int menuId, boolean isAvailable) {
+        int rows = 0;
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(UPDATE_AVAILABILITY)) {
 
-	    @Override
-	    public List<Menu> getAllMenusByRestaurant(int restaurantId) {
-	        List<Menu> menuList = new ArrayList<>();
-	        try (Connection connection = DBConnection.getConnection();
-	             PreparedStatement preparedStatement = connection.prepareStatement(GET_MENUS_BY_RESTAURANT)) {
+            ps.setBoolean(1, isAvailable);
+            ps.setInt(2, menuId);
+            rows = ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return rows;
+    }
 
-	            preparedStatement.setInt(1, restaurantId);
-	            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-	                while (resultSet.next()) {
-	                    menuList.add(extractMenuFromResultSet(resultSet));
-	                }
-	            }
-
-	        } catch (SQLException e) {
-	            e.printStackTrace();
-	        }
-	        return menuList;
-	    }
-
-	    private Menu extractMenuFromResultSet(ResultSet resultSet) throws SQLException {
-	        return new Menu(
-	            resultSet.getInt("menuId"),
-	            resultSet.getInt("restaurantId"),
-	            resultSet.getString("itemName"),
-	            resultSet.getString("description"),
-	            resultSet.getDouble("price"),
-	            resultSet.getBoolean("isAvailable"),
-	            resultSet.getString("imagePath"),
-	            resultSet.getBoolean("isVeg")
-	        );
-	    }
-	
-	
-	
-	
-	
-	
-	
-
+    private Menu extractMenuFromResultSet(ResultSet rs) throws SQLException {
+        Menu m = new Menu();
+        m.setMenuId(rs.getInt("menuId"));
+        m.setRestaurantId(rs.getInt("restaurantId"));
+        m.setItemName(rs.getString("itemName"));
+        m.setDescription(rs.getString("description"));
+        m.setPrice(rs.getDouble("price"));
+        m.setIsAvailable(rs.getBoolean("isAvailable"));
+        m.setImagePath(rs.getString("imagePath"));
+        m.setVeg(rs.getBoolean("isVeg"));
+        return m;
+    }
 }

@@ -7,7 +7,6 @@ public class PasswordUtil {
 
     public static String hashPassword(String plainPassword) {
         if (plainPassword == null || plainPassword.isEmpty()) {
-            throw new IllegalArgumentException("Password cannot be empty.");
         }
         return BCrypt.hashpw(plainPassword, BCrypt.gensalt(12));
     }

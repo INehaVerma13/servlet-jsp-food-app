@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - FoodWalla</title>
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome SVG JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
 
-    <!-- External Modular CSS -->
+    <!-- External Modular CSS with Cache Buster -->
     <link rel="stylesheet" href="<%= request.getContextPath() %>/css/style.css">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/login.css">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/login.css?v=99">
 </head>
 <body>
 
@@ -22,7 +22,8 @@
     <!-- Minimal Header Navigation -->
     <header class="auth-nav">
         <a href="restaurant" class="auth-logo">
-            <i class="fa-solid fa-fire-flame-curved"></i> Food<span>Walla</span>
+            <i class="fa-solid fa-fire-flame-curved" style="color: #ff6026 !important; fill: #ff6026 !important; font-size: 1.45rem;"></i> 
+            <span>Food <span style="color: #ff6026;">Walla</span></span>
         </a>
         <a href="restaurant" class="auth-nav-link">
             <i class="fa-solid fa-arrow-left"></i> Back to Explore
@@ -58,7 +59,7 @@
                 }
             %>
 
-            <!-- Form: Submits directly to your RegisterServlet (@WebServlet("/signup")) -->
+            <!-- Form: Submits directly to your RegisterServlet -->
             <form action="signup" method="post">
 
                 <div class="form-group">

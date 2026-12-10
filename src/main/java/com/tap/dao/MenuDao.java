@@ -10,5 +10,6 @@ public interface MenuDao {
 	int updateMenu(Menu menu);
 	int deleteMenu(int menuId);
 	List<Menu>getAllMenusByRestaurant(int restaurantId);
+    int updateItemAvailability(int menuId, boolean isAvailable);
 
 }

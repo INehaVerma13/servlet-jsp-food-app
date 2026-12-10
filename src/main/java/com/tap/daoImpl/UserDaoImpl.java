@@ -149,13 +149,6 @@ public class UserDaoImpl implements UserDao{
 	}
 
 	
-	
-	
-	
-	
-	
-	
-	
 	private User extractUserFromResultSet(ResultSet resultSet) throws SQLException{
 		return new User(
 				resultSet.getInt("userId"),
@@ -169,41 +162,38 @@ public class UserDaoImpl implements UserDao{
 	}
 	
 	
+	@Override
+	public int updatePassword(String email, String newPassword) {
+	    String sql = "UPDATE user SET password = ? WHERE email = ?";
+	    try (Connection con = DBConnection.getConnection();
+	         PreparedStatement ps = con.prepareStatement(sql)) {
+	        ps.setString(1, newPassword);
+	        ps.setString(2, email);
+	        return ps.executeUpdate();
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return 0;
+	}
 	
 	
 	
 	
+	@Override
+	public int getTotalUsersCount() {
+	    String query = "SELECT COUNT(*) FROM user WHERE role = 'CUSTOMER'";
+	    int count = 0;
+	    try (Connection con = DBConnection.getConnection();
+	         PreparedStatement ps = con.prepareStatement(query);
+	         ResultSet rs = ps.executeQuery()) {
+	        if (rs.next()) {
+	            count = rs.getInt(1);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return count;
+	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+		
 }

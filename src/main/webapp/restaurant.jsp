@@ -7,10 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoodWalla - Order Food Online</title>
     
-    <!-- External CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome SVG JS: Completely prevents empty box glyph rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" --="anonymous"></script>
+    
+    <!-- Core Application & Page Stylesheets -->
     <link rel="stylesheet" href="<%= request.getContextPath() %>/css/style.css">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/restaurant.css">
+    <!--<link rel="stylesheet" href="<%= request.getContextPath() %>/css/restaurant.css">-->
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/css/restaurant.css?v=2">
 </head>
 <body>
 
@@ -119,10 +122,10 @@
                         }
                     } else {
                 %>
-                        <div class="empty-alert">
-                            <i class="fa-solid fa-utensils" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
-                            <h3>No restaurants available right now.</h3>
-                            <p>Please check database records or servlet controller mapping.</p>
+                        <div class="empty-alert" style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;">
+                            <i class="fa-solid fa-utensils" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem; display: block;"></i>
+                            <h3 style="font-size: 1.25rem; font-weight: 700; color: #334155; margin-bottom: 0.5rem;">No restaurants available right now.</h3>
+                            <p style="color: #64748b; font-size: 0.95rem;">Please access via your Servlet URL pattern (e.g. <code>/restaurant</code>) so data is populated from the database.</p>
                         </div>
                 <%
                     }
@@ -131,7 +134,7 @@
         </section>
     </div>
     
-    <!-- PUT FOOTER RIGHT HERE -->
+    <!-- Modular Footer -->
     <jsp:include page="includes/footer.jsp" />
 
     <!-- Live Filter JS -->

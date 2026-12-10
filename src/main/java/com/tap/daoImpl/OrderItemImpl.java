@@ -22,7 +22,10 @@ public class OrderItemImpl implements OrderItemDao{
 	
 	private static final String DELETE_ORDER_ITEM="delete from orderitem where orderItemId=?";
 	
-	private static final String GET_ORDER_ITEMS_BY_ORDER="select* from orderitem where orderId=?";
+	private static final String GET_ORDER_ITEMS_BY_ORDER = 
+		    "SELECT oi.*, m.itemName FROM orderitem oi " +
+		    "LEFT JOIN menu m ON oi.menuId = m.menuId " +
+		    "WHERE oi.orderId = ?";
 
 	@Override
 	public int addOrderItem(OrderItem orderItem) {
@@ -119,13 +122,29 @@ public class OrderItemImpl implements OrderItemDao{
 	}
 	
 	private OrderItem extractOrderItemFromResultSet(ResultSet resultSet) throws SQLException {
-        return new OrderItem(
-            resultSet.getInt("orderItemId"),
-            resultSet.getInt("orderId"),
-            resultSet.getInt("menuId"),
-            resultSet.getDouble("totalAmount")
-        );
-    }
+	    OrderItem item = new OrderItem(
+	        resultSet.getInt("orderItemId"),
+	        resultSet.getInt("orderId"),
+	        resultSet.getInt("menuId"),
+	        resultSet.getDouble("totalAmount")
+	    );
+	    
+	    // Check if quantity column exists in orderitem table
+	    try {
+	        item.setQuantity(resultSet.getInt("quantity"));
+	    } catch (SQLException ignored) {
+	        item.setQuantity(1);
+	    }
+
+	    // Check if itemName from joined menu table exists
+	    try {
+	        item.setItemName(resultSet.getString("itemName"));
+	    } catch (SQLException ignored) {
+	        item.setItemName("Delicious Dish #" + item.getMenuId());
+	    }
+
+	    return item;
+	}
 	
 
 }

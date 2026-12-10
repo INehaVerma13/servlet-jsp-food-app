@@ -18,6 +18,9 @@
 	href="<%=request.getContextPath()%>/css/style.css">
 <link rel="stylesheet"
 	href="<%=request.getContextPath()%>/css/checkout.css">
+
+<!-- Razorpay Official Checkout Engine -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
 
@@ -64,8 +67,13 @@
 		String userAddress = (user.getAddress() != null) ? user.getAddress() : "";
 		%>
 
-		<form action="order" method="post">
-			<input type="hidden" name="totalAmount" value="<%=grandTotal%>">
+		<form id="checkoutForm" action="order" method="post">
+			<input type="hidden" id="totalAmount" name="totalAmount" value="<%=grandTotal%>">
+
+			<!-- Hidden fields populated by Razorpay upon successful transaction -->
+			<input type="hidden" id="razorpayPaymentId" name="razorpay_payment_id" value="">
+			<input type="hidden" id="razorpayOrderId" name="razorpay_order_id" value="">
+			<input type="hidden" id="razorpaySignature" name="razorpay_signature" value="">
 
 			<div class="checkout-grid">
 				<!-- Left Column: Form Details -->
@@ -202,58 +210,16 @@
 
 						<div class="payment-options">
 
-							<!-- UPI Option -->
+							<!-- Online Payment via Razorpay (UPI, QR, Cards, NetBanking) -->
 							<div class="payment-option-block">
 								<label class="payment-radio-label"> <input type="radio"
-									name="paymentMode" value="UPI" checked> <i
-									class="fa-solid fa-qrcode payment-icon"></i>
+									name="paymentMode" value="Online" checked> <i
+									class="fa-solid fa-bolt payment-icon" style="color: #fc8019;"></i>
 									<div>
-										<div style="font-weight: 700;">UPI Instant Pay</div>
-										<small style="color: var(--slate);">Google Pay,
-											PhonePe, Paytm, BHIM</small>
+										<div style="font-weight: 700;">Online Payment (Razorpay Secure)</div>
+										<small style="color: var(--slate);">Instant UPI QR (GPay / PhonePe / Paytm), Debit / Credit Cards &amp; NetBanking</small>
 									</div>
 								</label>
-								<!-- Collapsible UPI input -->
-								<div class="payment-subform">
-									<div class="form-group" style="margin-bottom: 0;">
-										<label for="upiId">Enter UPI ID / VPA</label> <input
-											type="text" id="upiId" name="upiId" class="form-control"
-											placeholder="username@okhdfcbank / mobile@paytm">
-									</div>
-								</div>
-							</div>
-
-							<!-- Card Option -->
-							<div class="payment-option-block">
-								<label class="payment-radio-label"> <input type="radio"
-									name="paymentMode" value="Card"> <i
-									class="fa-regular fa-credit-card payment-icon"></i>
-									<div>
-										<div style="font-weight: 700;">Credit / Debit Card</div>
-										<small style="color: var(--slate);">Visa, Mastercard,
-											RuPay</small>
-									</div>
-								</label>
-								<!-- Collapsible Card Inputs -->
-								<div class="payment-subform">
-									<div class="form-group">
-										<label for="cardNumber">Card Number</label> <input type="text"
-											id="cardNumber" name="cardNumber" class="form-control"
-											maxlength="19" placeholder="1234 5678 9012 3456">
-									</div>
-									<div class="form-row">
-										<div class="form-group" style="margin-bottom: 0;">
-											<label for="cardExpiry">Valid Thru (MM/YY)</label> <input
-												type="text" id="cardExpiry" name="cardExpiry"
-												class="form-control" maxlength="5" placeholder="MM/YY">
-										</div>
-										<div class="form-group" style="margin-bottom: 0;">
-											<label for="cardCvv">CVV</label> <input type="password"
-												id="cardCvv" name="cardCvv" class="form-control"
-												maxlength="3" placeholder="123">
-										</div>
-									</div>
-								</div>
 							</div>
 
 							<!-- Cash on Delivery Option -->
@@ -263,8 +229,7 @@
 									class="fa-solid fa-money-bill-wave payment-icon"></i>
 									<div>
 										<div style="font-weight: 700;">Cash on Delivery</div>
-										<small style="color: var(--slate);">Pay via cash or
-											UPI scan upon arrival</small>
+										<small style="color: var(--slate);">Pay via cash or UPI scan upon arrival at your doorstep</small>
 									</div>
 								</label>
 							</div>
@@ -311,15 +276,14 @@
 							<span>To Pay</span> <span>&#8377;<%=String.format("%.2f", grandTotal)%></span>
 						</div>
 
-						<button type="submit" class="btn-place-order">
+						<button type="submit" id="btnPlaceOrder" class="btn-place-order">
 							Confirm &amp; Place Order <i class="fa-solid fa-arrow-right"
 								style="margin-left: 0.35rem;"></i>
 						</button>
 
 						<div class="policy-card">
-							<strong style="color: var(--dark);">100% On-time
-								guarantee:</strong> Backed by full customer refund protection in case of
-							delays.
+							<strong style="color: var(--dark);">100% On-time guarantee:</strong> 
+							Backed by full customer refund protection in case of delays.
 						</div>
 					</div>
 				</div>
@@ -329,6 +293,99 @@
 
 	<!-- Reusable Universal Footer -->
 	<jsp:include page="includes/footer.jsp" />
+
+	<!-- Razorpay Trigger & Interceptor Script -->
+	<script>
+		const checkoutForm = document.getElementById('checkoutForm');
+		const btnPlaceOrder = document.getElementById('btnPlaceOrder');
+
+		checkoutForm.addEventListener('submit', function(e) {
+			const paymentMode = document.querySelector('input[name="paymentMode"]:checked').value;
+
+			// If COD, submit straight to servlet
+			if (paymentMode === 'COD') {
+				return true;
+			}
+
+			// If Online Payment, prevent default submission and launch Razorpay Modal
+			e.preventDefault();
+
+			// Validate HTML5 required fields
+			if (!checkoutForm.checkValidity()) {
+				checkoutForm.reportValidity();
+				return;
+			}
+
+			const grandTotal = document.getElementById('totalAmount').value;
+			const userName = document.getElementById('fullName').value;
+			const userEmail = document.getElementById('email').value;
+			const userPhone = document.getElementById('phone').value;
+
+			btnPlaceOrder.disabled = true;
+			btnPlaceOrder.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Initializing Payment...';
+
+			// 1. Request backend to create Razorpay Order
+			fetch('<%=request.getContextPath()%>/createPaymentOrder?amount=' + encodeURIComponent(grandTotal), {
+				method: 'POST'
+			})
+			.then(response => {
+				if (!response.ok) {
+					throw new Error('Failed to create payment order on server.');
+				}
+				return response.json();
+			})
+			.then(data => {
+				// 2. Configure Razorpay Standard Checkout options with explicit UPI support
+				const options = {
+					"key": data.keyId,
+					"amount": data.amount,
+					"currency": "INR",
+					"name": "FoodWalla",
+					"description": "Order Payment",
+					"image": "https://cdn-icons-png.flaticon.com/512/3075/3075977.png",
+					"order_id": data.razorpayOrderId,
+					"method": {
+						"upi": true,        // Force UPI / QR options to display
+						"netbanking": true,
+						"card": true,
+						"wallet": true
+					},
+					"handler": function (response) {
+						// 3. On success, populate cryptographic tokens and submit form
+						document.getElementById('razorpayPaymentId').value = response.razorpay_payment_id;
+						document.getElementById('razorpayOrderId').value = response.razorpay_order_id;
+						document.getElementById('razorpaySignature').value = response.razorpay_signature;
+
+						btnPlaceOrder.innerHTML = '<i class="fa-solid fa-circle-check"></i> Payment Verified! Placing order...';
+						checkoutForm.submit();
+					},
+					"prefill": {
+						"name": userName,
+						"email": userEmail,
+						"contact": userPhone
+					},
+					"theme": {
+						"color": "#fc8019" // FoodWalla brand orange
+					},
+					"modal": {
+						"ondismiss": function() {
+							btnPlaceOrder.disabled = false;
+							btnPlaceOrder.innerHTML = 'Confirm &amp; Place Order <i class="fa-solid fa-arrow-right" style="margin-left: 0.35rem;"></i>';
+						}
+					}
+				};
+
+				const rzp = new Razorpay(options);
+				rzp.open();
+			})
+			.catch(err => {
+				console.error(err);
+				alert("Could not initialize Razorpay checkout. Please check server logs.");
+				btnPlaceOrder.disabled = false;
+				btnPlaceOrder.innerHTML = 'Confirm &amp; Place Order <i class="fa-solid fa-arrow-right" style="margin-left: 0.35rem;"></i>';
+			});
+		});
+	</script>
 
 </body>
 </html>

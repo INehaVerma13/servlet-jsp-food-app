@@ -100,6 +100,4 @@ public class Cart {
 		restaurantId=0;
 	}
 	
-	
-
 }

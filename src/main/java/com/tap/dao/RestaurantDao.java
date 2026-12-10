@@ -10,5 +10,11 @@ public interface RestaurantDao {
 	int updateRestaurant(Restaurant restaurant);
 	int deleteRestaurant(int restaurantId);
 	List<Restaurant> getAllRestaurant();
+	Restaurant getRestaurantByAdminId(int adminUserId);
+	int updateRestaurantSettings(Restaurant restaurant);
+	int toggleRestaurantActiveStatus(int restaurantId, boolean isActive);
+	int getTotalRestaurantsCount();
+	
+	boolean updateRestaurantStatus(int restaurantId, boolean isActive);
 
 }

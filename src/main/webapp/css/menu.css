@@ -966,3 +966,64 @@
 .btn-modal-yes:hover {
     background: #0d7a59;
 }
+
+
+
+
+
+
+
+
+/* Sold Out UI Treatment */
+.dish-photo-box {
+    position: relative;
+    display: inline-block;
+}
+
+.sold-out-pill {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f1f5f9;
+    color: #94a3b8;
+    border: 1px solid #cbd5e1;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 10px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: not-allowed;
+    user-select: none;
+    z-index: 2;
+}
+
+/* Grayscale effect for unavailable items */
+.dish-photo-box img[style*="grayscale"],
+.dish-photo-box:has(.sold-out-pill) img {
+    filter: grayscale(90%) opacity(0.65);
+    border-radius: 12px;
+}
+
+
+/* Inactive / Sold-Out Text Dimming */
+.dish-item-row.sold-out-row .dish-info-col {
+    opacity: 0.55;
+    filter: grayscale(40%);
+}
+
+.dish-item-row.sold-out-row .dish-title-text,
+.dish-item-row.sold-out-row .dish-price-text {
+    color: #64748b;
+}
+
+.dish-item-row.sold-out-row .dish-rating-label {
+    color: #94a3b8;
+}
+
+.dish-item-row.sold-out-row .food-badge {
+    opacity: 0.6;
+}

@@ -11,5 +11,7 @@ public interface UserDao {
 	int deleteUser(int userId);
 	List<User> getAllUsers();
 	User getUserByEmail(String userEmail);
+	int updatePassword(String email, String newPassword);
+	int getTotalUsersCount();
 
 }

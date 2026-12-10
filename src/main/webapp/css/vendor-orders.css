@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #e23744;
+    --dark: #0f172a;
+    --slate: #475569;
+    --border: #e2e8f0;
+    --surface: #ffffff;
+    --bg: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+/* Nav */
+.vendor-nav {
+    background: var(--surface);
+    height: 70px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.brand-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--slate);
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 16px;
+}
+
+/* Container */
+.orders-container {
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.page-header p {
+    color: var(--slate);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Orders Table */
+.table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f1f5f9;
+}
+
+th {
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Badges */
+.status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-preparing { background: #e0e7ff; color: #3730a3; }
+.status-ready { background: #dcfce7; color: #166534; }
+.status-delivered { background: #f1f5f9; color: #475569; }
+
+/* Action Buttons */
+.btn-action {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-prepare { background: #3b82f6; color: #fff; }
+.btn-ready { background: #10b981; color: #fff; }
+
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--slate);
+}
